@@ -1,0 +1,19 @@
+{
+  "name": "healthy-elf-wealthy-elf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Telegram bot: log habits and expenses in plain words, with XP and streaks. Cloudflare Worker.",
+  "type": "module",
+  "main": "worker.js",
+  "scripts": {
+    "test": "node --test",
+    "deploy": "npx wrangler deploy"
+  },
+  "dependencies": {
+    "thebooleanjulian-bot-core": "github:TheBooleanJulian/thebooleanjulian-bot-core#main"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

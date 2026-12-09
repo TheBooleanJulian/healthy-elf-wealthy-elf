@@ -1,0 +1,28 @@
+{
+  // Healthy Elf Wealthy Elf on Cloudflare Workers (webhook + Supabase via Hyperdrive).
+  // Data: schema healthy_elf_wealthy_elf in the shared Supabase project (TheBooleanJulian/thebooleanjulian-db). The Hyperdrive
+  // config "healthy-elf-wealthy-elf-db" logs in as healthy_elf_wealthy_elf_app, which can only touch that schema.
+  // Model calls: thebooleanjulian-llm service binding (use case habit-parse). No provider keys here.
+  // Secrets: BOT_TOKEN, WEBHOOK_SECRET.
+  // Going live (README "Deployment"): put the Hyperdrive id in and uncomment `hyperdrive` + `routes`, set the secrets,
+  // deploy, then setWebhook.
+  "name": "healthy-elf-wealthy-elf",
+  "account_id": "c580c4403524273d1bece674117472dd",
+  "main": "worker.js",
+  // Workers Builds / the bot-core fan-out track bot-core @main; the fan-out sets BOT_CORE_SHA and installs that commit itself.
+  "build": {
+    "command": "node -e \"process.env.BOT_CORE_SHA || require('child_process').execSync('npm install --no-save --no-audit --no-fund github:TheBooleanJulian/thebooleanjulian-bot-core#main', { stdio: 'inherit' })\""
+  },
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": {
+    "BOT_NAME": "healthy-elf-wealthy-elf",
+    "BOT_USERNAME": ""
+  },
+  "services": [{ "binding": "LLM", "service": "thebooleanjulian-llm" }],
+  // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<healthy-elf-wealthy-elf-db id from thebooleanjulian-db/scripts/provision.mjs>" }],
+  // "routes": [{ "pattern": "healthy-elf-wealthy-elf.thebooleanjulian.dev", "custom_domain": true }],
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "observability": { "enabled": true }
+}
