@@ -41,7 +41,9 @@ Healthy Elf Wealthy Elf is a Telegram bot that tracks personal health habits (sl
 
 ## Screenshots
 
-_Screenshots coming soon._
+Demo chat with sample data, drawn from the bot's own message code. It is not a capture of a real Telegram conversation.
+
+![Demo chat: logging sleep and a meal, then asking for the status summary](docs/screenshots/demo-chat.png)
 
 ## Quick Start
 
